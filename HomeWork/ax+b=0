@@ -1,0 +1,16 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    double a, b;
+    cin >> a >> b;
+
+    if (a != 0)
+        cout << -b / a;
+    else if (b == 0)
+        cout << "Infinite solutions";
+    else
+        cout << "No solutions";
+
+    return 0;
+}
