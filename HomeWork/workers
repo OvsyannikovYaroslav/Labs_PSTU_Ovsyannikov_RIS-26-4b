@@ -1,0 +1,35 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Worker {
+    string name;
+    int days;
+    double pay;
+    double bonus;
+};
+
+int main() {
+    Worker a[3];
+    double salary;
+
+    for (int i = 0; i < 3; i++) {
+        cin >> a[i].name;
+        cin >> a[i].days;
+        cin >> a[i].pay;
+        cin >> a[i].bonus;
+    }
+
+    for (int i = 0; i < 3; i++) {
+        salary = a[i].days * a[i].pay + a[i].bonus;
+        cout << a[i].name << " " << salary << endl;
+    }
+
+    return 0;
+}
+
+//пример на ввод
+petya 32 50000 10000
+tolik 54 65000 17000
+andrey 41 55000 20000
