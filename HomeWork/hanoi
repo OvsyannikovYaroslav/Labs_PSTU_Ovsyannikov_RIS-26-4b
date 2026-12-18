@@ -1,0 +1,66 @@
+#include <iostream>
+using namespace std;
+
+// В каждой строке массива хранится стержень 
+int rods[3][5] = {{5, 4, 3, 2, 1}, {}, {}};
+int height[3] = {5, 0, 0};
+int step = 0;
+
+void show() {
+    for (int i = 4; i >= 0; i--) {
+        for (int j = 0; j < 3; j++) {
+            int ring = rods[j][i];
+
+            for (int x = -4; x <= 4; x++) {
+                if (x > -ring && x < ring)
+                    cout << "=";
+                else if (x == 0)
+                    cout << "|";
+                else
+                    cout << " ";
+            }
+            cout << "   ";
+        }
+        cout << endl;
+    }
+    cout << "---------   ---------   ---------" << endl;
+    cout << "    A           B           C" << endl;
+}
+
+void moveRing(int from, int to) {
+    cout << "\nНажми Enter для следующего хода" << endl;
+    cin.get();
+
+    height[from]--;
+    int ring = rods[from][height[from]];
+    rods[from][height[from]] = 0;
+
+    rods[to][height[to]] = ring;
+    height[to]++;
+
+    step++;
+    cout << "Ход " << step << " из 31. Кольцо " << ring << ": "
+         << char('A' + from) << " -> " << char('A' + to) << endl;
+    show();
+}
+
+void hanoi(int n, int from, int help, int to) {
+    if (n == 0)
+        return;
+
+    hanoi(n - 1, from, to, help);
+  
+    moveRing(from, to);
+
+    hanoi(n - 1, help, from, to);
+}
+
+int main() {
+    cout << "Начальное положение" << endl;
+    show();
+
+    hanoi(5, 0, 1, 2);
+
+    cout << "Всего ходов: " << step << endl;
+    return 0;
+}
