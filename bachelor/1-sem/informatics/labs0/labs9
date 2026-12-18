@@ -1,0 +1,78 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+using namespace std;
+
+void createFile() {
+    ofstream f("F1.txt");
+    f << "МАМА\nКНИГА\nДОМ\nРАМА\nБАНАН\nПАНАМА\n"
+      << "РЕКА\nСАД\nЗИМА\nШКОЛА\n";
+}
+
+void printFile(const char* name) {
+    ifstream f(name);
+    string s;
+    cout << name << endl;
+    while (getline(f, s)) {
+        cout << s << endl;
+    }
+}
+
+void copyLines(int n1, int n2) {
+    ifstream f1("F1.txt");
+    ofstream f2("F2.txt");
+    string s;
+    string letter = "А";  // Русская заглавная буква
+    int number = 0;
+
+    while (getline(f1, s)) {
+        number++;
+        if (number > n1 && number < n2) {
+            if (s.size() >= letter.size() &&
+                s.substr(s.size() - letter.size()) == letter) {
+                f2 << s << endl;
+            }
+        }
+    }
+}
+
+void findLine() {
+    ifstream f("F2.txt");
+    string s;
+    string letter = "А";
+    int number = 0;
+    int best = 0;
+    int maximum = 0;
+
+    while (getline(f, s)) {
+        number++;
+        int count = 0;
+        for (size_t i = 0; i < s.size(); i++) {
+            if (s.substr(i, letter.size()) == letter)
+                count++;
+        }
+        if (count > maximum) {
+            maximum = count;
+            best = number;
+        }
+    }
+
+    if (best == 0)
+        cout << "Подходящих строк нет." << endl;
+    else {
+        cout << "Номер строки в F2: " << best << endl;
+        cout << "Количество букв А: " << maximum << endl;
+    }
+}
+
+int main() {
+    createFile();
+    printFile("F1.txt");
+    int n1, n2;
+    cout << "Введите N1 и N2: ";
+    cin >> n1 >> n2;
+    copyLines(n1, n2);
+    printFile("F2.txt");
+    findLine();
+    return 0;
+}
