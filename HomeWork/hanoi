@@ -1,7 +1,7 @@
 #include <iostream>
 using namespace std;
 
-// В каждой строке массива хранится стержень 
+// в каждой строке массива хранится стержень снизу вверх 
 int rods[3][5] = {{5, 4, 3, 2, 1}, {}, {}};
 int height[3] = {5, 0, 0};
 int step = 0;
@@ -23,12 +23,12 @@ void show() {
         }
         cout << endl;
     }
-    cout << "---------   ---------   ---------" << endl;
-    cout << "    A           B           C" << endl;
+    cout << "--------- --------- ---------" << endl;
+    cout << "    A         B         C    " << endl;
 }
 
 void moveRing(int from, int to) {
-    cout << "\nНажми Enter для следующего хода" << endl;
+    cout << "\n Enter " << endl;
     cin.get();
 
     height[from]--;
