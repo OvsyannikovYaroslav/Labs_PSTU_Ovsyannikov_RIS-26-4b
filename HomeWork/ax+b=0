@@ -8,9 +8,9 @@ int main() {
     if (a != 0)
         cout << -b / a;
     else if (b == 0)
-        cout << "Infinite solutions";
+        cout << "Inf";
     else
-        cout << "No solutions";
+        cout << "Not";
 
     return 0;
 }
